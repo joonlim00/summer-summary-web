@@ -1,0 +1,19 @@
+{
+  "name": "summer-summary-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "update-closes": "node scripts/update-closes.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

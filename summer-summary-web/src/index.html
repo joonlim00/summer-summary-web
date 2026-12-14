@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" class="ss-wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summer Sum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css">
+<style>html.ss-wait body{visibility:hidden}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="#home" aria-label="홈으로"><span class="lmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 10v12M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="lt"><b class="bName">Summer Sum</b><small class="bSub">쓰는 돈부터 자라는 저축까지</small></span></a>
+    <nav class="nav" aria-label="메뉴"></nav>
+    <button class="pri rec" type="button" data-open>기록하기</button>
+    <div class="mstat" id="mstat"></div>
+  </aside>
+  <div class="mainw">
+    <header class="topbar">
+      <a class="logo sm" href="#home" aria-label="홈으로"><span class="lmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 10v12M10 16h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="lt"><b class="bName">Summer Sum</b></span></a>
+      <div class="mon" role="group" aria-label="조회 월"><button class="ic" id="prev" aria-label="이전 달">‹</button><b id="mlabel">—</b><button class="ic" id="next" aria-label="다음 달">›</button><button class="ghost today" id="thism">이번 달</button></div>
+      <div class="tright"><button class="ic bell" id="bell" type="button" aria-label="알림"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 16h15.2L18 12.6V9a6 6 0 0 0-6-6Zm-2.4 15a2.4 2.4 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dot" id="bellN" hidden></span></button><a class="avatar" href="#setup" aria-label="내 설정">나</a></div>
+    </header>
+    <main>
+      <div class="banner" id="status" hidden></div>
+      <div id="view"><section class="hero"><div class="ht"><h1 class="disp">ledger<br>studio</h1><p class="hsub">불러오는 중이에요</p></div></section></div>
+    </main>
+  </div>
+</div>
+<nav class="bnav" aria-label="주요 메뉴">
+  <a href="#home" data-p="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+  <a href="#expense" data-p="expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg>지출</a>
+  <button type="button" class="bplus" data-open aria-label="기록하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#assistant" data-p="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M9.5 11h.01M14.5 11h.01M9.5 14.5c1.5 1 3.5 1 5 0"/></svg>비서</a>
+  <a href="#guide" data-p="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5.3v13c3-.7 6-.3 8 1.2 2-1.5 5-1.9 8-1.2v-13c-3-.7-6-.3-8 1.2zM12 6.5v13"/></svg>사용법</a>
+  <button type="button" id="moreBtn" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg>더보기</button>
+</nav>
+<div class="more" id="more" hidden><div class="mpanel" role="dialog" aria-label="더보기 메뉴"></div></div>
+
+<dialog id="sheet" aria-labelledby="sTitle"><form class="sh" id="sForm" autocomplete="off">
+  <div class="shb">
+    <div class="shh"><b id="sTitle">기록하기</b><button type="button" class="ic ghost" id="sClose" aria-label="닫기">✕</button></div>
+    <div class="tseg" id="sType"><button type="button" data-ty="var">변동지출</button><button type="button" data-ty="fix">고정지출</button><button type="button" data-ty="in">수입</button><button type="button" data-ty="sav">저축</button></div>
+    <input class="amt" id="sAmt" inputmode="text" enterkeyhint="done" autocomplete="off" placeholder="0 · 12000+3500 처럼 수식 입력 후 Enter" aria-label="금액 (사칙연산 수식 입력 가능)" aria-describedby="sCalc"><div class="calcout" id="sCalc" aria-live="polite"></div>
+    <div class="fl" id="sCatL">카테고리</div><div class="chips" id="sCats"></div>
+    <div class="flrow"><div class="fl" id="sPayL">결제 수단</div><button type="button" class="linkbtn" data-pmx aria-expanded="false" aria-controls="sPmx">수단 관리</button></div><div class="seg pmseg" id="sPm" role="group" aria-label="결제 방식" hidden><button type="button" data-pm="card" aria-pressed="false">카드 결제</button><button type="button" data-pm="auto" aria-pressed="false">계좌 자동이체</button><button type="button" data-pm="xfer" aria-pressed="false">계좌이체·현금</button></div><div class="chips" id="sPays"></div><p class="note pmhint" id="sPmHint" hidden></p><div id="sPmx" hidden></div>
+    <div class="inst" id="sInst" hidden>
+      <div class="ih"><b>신용카드 결제</b><div class="seg" id="sInstM"><button type="button" data-im="1">일시불</button><button type="button" data-im="n">할부</button></div></div>
+      <div class="instf">
+        <label id="sMonW"><span>할부 개월 수</span><select id="sMon"></select></label>
+        <label><span>카드 결제일 (매월)</span><input id="sBill" inputmode="numeric" maxlength="2" placeholder="예: 14"></label>
+        <label><span>첫 결제 예정일</span><input type="date" id="sFirst"></label>
+        <label><span>결제 계좌</span><select id="sAcct"></select></label>
+        <label id="sFeeTW"><span>할부 이자</span><select id="sFeeT"><option value="0">무이자</option><option value="1">유이자</option></select></label>
+        <label id="sFeeW"><span>할부 수수료 합계 (원)</span><input id="sFee" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <p class="note" style="margin:6px 0 0">카드사 이용 기간에 따라 첫 청구 월이 달라질 수 있어요. 첫 결제 예정일을 확인하고 필요하면 고쳐 주세요.</p>
+      <div class="iprev" id="sPrev"></div>
+    </div>
+    <div class="fl">날짜</div>
+    <div class="drow"><button type="button" data-qd="0">오늘</button><button type="button" data-qd="-1">어제</button><input type="date" id="sDate" aria-label="날짜" required></div>
+    <button type="button" class="sheetlink" data-dayfromsheet>이 날짜에 여러 건 한 번에 기록하기</button>
+    <button type="button" class="sheetlink" data-scan>캡처 이미지로 불러오기 (AI가 날짜·사용처·금액을 읽어요)</button><button type="button" class="sheetlink" data-mlopen="">여러 건 한 번에 등록하기 (행 추가·복제·일괄 저장)</button>
+    <div class="fl" id="sPlaceL">사용처</div>
+    <input id="sPlace" list="placeDL" maxlength="60" placeholder="예: 동네 카페, 분식집"><datalist id="placeDL"></datalist>
+    <div class="chips" id="sRecent" style="margin-top:8px"></div>
+    <div id="sFeelW"><div class="fl">소비 평가 (선택) — 금융 비서가 예산을 짤 때 참고해요</div><div class="chips" id="sFeel"><button type="button" data-fe="good" aria-label="만족한 소비">👍 만족</button><button type="button" data-fe="">평가 안 함</button><button type="button" data-fe="bad" aria-label="아쉬운 소비">👎 아쉬움</button></div></div>
+    <label class="exrow" id="sExRow" hidden><input type="checkbox" id="sEx"> 카드 실적에서 제외</label>
+  </div>
+  <div class="shf"><button type="button" id="sDel" hidden>삭제</button><button type="button" id="sMore">저장 후 계속</button><button class="pri" type="submit">저장</button></div>
+</form></dialog>
+<dialog id="drawer" aria-labelledby="dTitle"><div class="sh"><div class="shb"><div class="shh"><b id="dTitle"></b><button type="button" class="ic ghost" id="dClose" aria-label="닫기">✕</button></div><div id="dBody"></div></div><div class="shf" id="dFoot" hidden></div></div></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="stripeF" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--tf)"/><rect width="2.4" height="6" style="fill:rgba(255,255,255,.5)"/></pattern>
+  <radialGradient id="sA" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".32" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a1d)"/></radialGradient>
+  <radialGradient id="sB" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".4" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a2d)"/></radialGradient>
+  <radialGradient id="sK" cx=".34" cy=".26" r=".8"><stop offset="0" stop-color="#8a8884"/><stop offset=".35" style="stop-color:var(--a3)"/><stop offset="1" stop-color="#0d0d0d"/></radialGradient>
+  <radialGradient id="sW" cx=".34" cy=".26" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5F0"/><stop offset="1" stop-color="#D9D4CA"/></radialGradient>
+  <linearGradient id="lA" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a1d)"/></linearGradient>
+  <linearGradient id="lB" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a2d)"/></linearGradient>
+  <linearGradient id="lK" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a3)"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+  <linearGradient id="lW" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ECE8E0"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs></svg>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tact" type="button" hidden></button></div>
+<!--SS:RUNTIME-->
+<script src="app.js"></script>
+</body>
+</html>

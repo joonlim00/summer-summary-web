@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로그인 · Summer Summary.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F5F3EE;--ink:#171717;--sub:#77746F;--line:#E5E1D9;--dark:#191919;--on:#F5F3EE;--onsub:#A9A59D;--a1:#EAD9A2;--warn:#C4553F;
+  --disp:"Manrope","Pretendard Variable","Pretendard",system-ui,sans-serif;--body:"Pretendard Variable","Pretendard",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.mark{background:var(--dark);color:var(--on);border-radius:0 36px 36px 0;padding:48px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.mark h1{font:800 clamp(52px,8.4vw,120px)/.92 var(--disp);letter-spacing:-.045em;margin:0}
+.mark h1 span{display:block;color:var(--a1)}
+.mark p{color:var(--onsub);max-width:30ch;margin:0}
+.sun{width:64px;height:64px;border-radius:50%;background:var(--a1)}
+main{padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;justify-self:center}
+h2{font:700 28px/1.25 var(--body);letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 28px}
+label{display:block;font-size:14px;color:var(--sub);margin:0 0 8px}
+input{width:100%;font:500 18px/1.4 var(--body);padding:16px 20px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);outline:none}
+input:focus-visible{border-color:var(--ink)}
+input.code{font:700 28px/1 var(--disp);letter-spacing:.35em;text-align:center}
+button{font:700 16px/1 var(--body);border:0;border-radius:99px;padding:18px 24px;cursor:pointer;width:100%;margin-top:14px;background:var(--dark);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+button.text{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:auto;padding:8px 0;font-weight:500}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tabs{display:flex;gap:6px;padding:5px;margin:4px 0 22px;background:#EBE7DF;border-radius:99px}
+.tabs button{margin:0;width:auto;flex:1;padding:12px 10px;background:none;color:var(--sub);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(23,23,23,.08)}
+label.gap{margin-top:16px}
+.pwrow{position:relative}
+.pwrow input{padding-right:78px}
+.peek{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0;width:auto;padding:9px 14px;background:#EBE7DF;color:var(--ink);font-size:13px}
+.msg{min-height:24px;margin:14px 0 0;font-size:15px}
+.msg.err{color:var(--warn)}
+.alt{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:15px}
+.alt a{color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  body{grid-template-columns:1fr}
+  .mark{border-radius:0 0 32px 32px;padding:32px 24px 28px;gap:20px}
+  .mark h1{font-size:clamp(44px,14vw,72px)}
+  .sun{width:40px;height:40px}
+  main{padding:32px 24px 48px}
+}
+@media (prefers-reduced-motion:no-preference){.sun{animation:rise .9s cubic-bezier(.22,.8,.24,1) both}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+</style>
+</head>
+<body>
+<aside class="mark" aria-hidden="true">
+  <div class="sun"></div>
+  <h1>Summer<span>Summary.</span></h1>
+  <p>한 달의 돈을 한눈에. 지출, 예산, 카드 혜택, 저축과 자산까지.</p>
+</aside>
+<main>
+  <h2>로그인</h2>
+  <div class="tabs" role="tablist" aria-label="로그인 방법">
+    <button type="button" role="tab" id="tPw" aria-selected="true" aria-controls="paneEmailPw">비밀번호로</button>
+    <button type="button" role="tab" id="tLink" aria-selected="false" aria-controls="paneLink">이메일 링크 · 코드로</button>
+  </div>
+  <section id="paneEmailPw" role="tabpanel" aria-labelledby="tPw">
+    <p class="lead">받은 임시 비밀번호로 들어온 뒤, 설정 → 비밀번호 변경에서 나만 아는 비밀번호로 바꿀 수 있어요.</p>
+    <form id="fPw" novalidate>
+      <label for="pwEmail">이메일</label>
+      <input id="pwEmail" type="email" autocomplete="username" inputmode="email" required placeholder="you@example.com">
+      <label for="pw" class="gap">비밀번호</label>
+      <div class="pwrow"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="pwShow" class="peek" aria-pressed="false" aria-label="비밀번호 보기">보기</button></div>
+      <button id="bPw" type="submit">로그인</button>
+    </form>
+    <button type="button" class="text" id="toLink">비밀번호를 모르겠어요 — 이메일로 로그인하기</button>
+  </section>
+  <section id="paneLink" role="tabpanel" aria-labelledby="tLink" hidden>
+    <div id="stepEmail">
+      <p class="lead">이메일로 로그인 링크와 6자리 코드를 보내 드려요.</p>
+      <form id="fEmail" novalidate>
+        <label for="email">이메일</label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+        <button id="bSend" type="submit">로그인 링크 보내기</button>
+      </form>
+    </div>
+    <div id="stepCode" hidden>
+      <p class="lead"><b id="sentTo"></b>(으)로 보냈어요. 메일의 링크를 누르거나, 아래에 6자리 코드를 넣어 주세요.</p>
+      <form id="fCode" novalidate>
+        <label for="code">6자리 코드</label>
+        <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+        <button id="bVerify" type="submit">로그인</button>
+      </form>
+      <button id="bBack" class="text" type="button">다른 이메일로 받기</button>
+    </div>
+  </section>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <p class="alt">처음이라면 <a href="demo.html#guide">사용법</a>을 먼저 보거나, 계정 없이 <a href="demo.html">예시 데이터로 체험</a>해 보세요. 체험 기록은 이 브라우저에만 남아요.</p>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  const C=window.SS_CONFIG||{},$=id=>document.getElementById(id),msg=(t,err)=>{$('msg').textContent=t||'';$('msg').className='msg'+(err?' err':'')};
+  const nextRaw=new URLSearchParams(location.search).get('next')||'index.html';
+  const next=/^[a-z0-9_-]+\.html$/i.test(nextRaw)?nextRaw:'index.html';
+  const okEmail=v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+  function tab(which){const pw=which==='pw';$('tPw').setAttribute('aria-selected',pw);$('tLink').setAttribute('aria-selected',!pw);$('paneEmailPw').hidden=!pw;$('paneLink').hidden=pw;msg('');
+    const e=pw?$('pwEmail'):$('email'),o=pw?$('email'):$('pwEmail');if(!e.value&&o.value)e.value=o.value;(e.value?(pw?$('pw'):e):e).focus()}
+  $('tPw').addEventListener('click',()=>tab('pw'));$('tLink').addEventListener('click',()=>tab('link'));$('toLink').addEventListener('click',()=>tab('link'));
+  document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const pw=$('tPw').getAttribute('aria-selected')==='true';tab(pw?'link':'pw');(pw?$('tLink'):$('tPw')).focus()}});
+  $('pwShow').addEventListener('click',()=>{const i=$('pw'),on=i.type==='password';i.type=on?'text':'password';$('pwShow').textContent=on?'숨기기':'보기';$('pwShow').setAttribute('aria-pressed',on)});
+  if(!C.supabaseUrl||!C.supabaseAnonKey||!window.supabase){msg('아직 서버 연결 설정이 없어요. 관리자가 SUPABASE_URL과 SUPABASE_ANON_KEY를 넣어야 로그인할 수 있어요.',true);$('bSend').disabled=true;$('bPw').disabled=true;return}
+  const sb=supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const go=()=>location.replace(next);
+  sb.auth.getSession().then(r=>{if(r.data.session)go()});
+  sb.auth.onAuthStateChange((ev,s)=>{if(s&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))go()});
+  /* 이메일 + 비밀번호 */
+  $('fPw').addEventListener('submit',async e=>{e.preventDefault();const email=$('pwEmail').value.trim().toLowerCase(),password=$('pw').value;
+    if(!okEmail(email)){msg('이메일 주소를 확인해 주세요.',true);$('pwEmail').focus();return}
+    if(!password){msg('비밀번호를 넣어 주세요.',true);$('pw').focus();return}
+    $('bPw').disabled=true;msg('확인하는 중이에요…');
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){$('bPw').disabled=false;const m=String(error.message||'');
+      msg(/confirm/i.test(m)?'이메일 확인이 아직 안 됐어요. 받은 확인 메일을 먼저 열어 주세요.':/rate|429|too many/i.test(m)?'시도가 너무 많아요. 잠시 후 다시 해 주세요.':'이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.',true);$('pw').select();return}
+    go()});
+  /* 이메일 링크 · 6자리 코드 */
+  let email='',wait=0,timer;
+  function cool(){clearInterval(timer);wait=60;const b=$('bSend');const tick=()=>{b.disabled=wait>0;b.textContent=wait>0?`다시 보내기 (${wait}초)`:'로그인 링크 보내기';wait--;if(wait<0)clearInterval(timer)};tick();timer=setInterval(tick,1000)}
+  $('fEmail').addEventListener('submit',async e=>{e.preventDefault();email=$('email').value.trim().toLowerCase();
+    if(!okEmail(email)){msg('이메일 주소를 확인해 주세요.',true);$('email').focus();return}
+    $('bSend').disabled=true;msg('보내는 중이에요…');
+    const redirect=new URL(next,location.href).href;
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:redirect,shouldCreateUser:C.allowSignup!==false}});
+    if(error){$('bSend').disabled=false;msg(/rate|429|seconds/i.test(error.message)?'잠시 후 다시 보내 주세요. 메일은 1분에 한 번 보낼 수 있어요.':/signups? not allowed|not found/i.test(error.message)?'초대된 이메일만 로그인할 수 있어요.':'메일을 보내지 못했어요. 주소를 확인하고 다시 시도해 주세요.',true);return}
+    $('sentTo').textContent=email;$('stepEmail').hidden=true;$('stepCode').hidden=false;msg('');$('code').focus();cool()});
+  $('fCode').addEventListener('submit',async e=>{e.preventDefault();const token=$('code').value.replace(/\D/g,'');
+    if(token.length!==6){msg('메일에 있는 6자리 숫자를 넣어 주세요.',true);return}
+    $('bVerify').disabled=true;msg('확인하는 중이에요…');
+    const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+    if(error){$('bVerify').disabled=false;msg('코드가 맞지 않거나 시간이 지났어요. 새 메일을 받아 주세요.',true);return}
+    go()});
+  $('bBack').addEventListener('click',()=>{$('stepCode').hidden=true;$('stepEmail').hidden=false;msg('');$('email').focus()});
+})();
+</script>
+</body>
+</html>
