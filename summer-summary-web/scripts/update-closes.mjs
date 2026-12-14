@@ -15,7 +15,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export function supabaseClient({ url, key, fetchImpl = fetch }) {
   if (!url || !key) throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY가 없어요');
   const base = url.replace(/\/$/, '') + '/rest/v1';
-  const h = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+  const h = { apikey: key, 'Content-Type': 'application/json' };
+if (/^eyJ/.test(key)) h.Authorization = `Bearer ${key}`;
   async function call(method, path, body, extra = {}) {
     if (method === 'DELETE') throw new Error('이 작업은 삭제를 하지 않아요');
     const res = await fetchImpl(base + path, { method, headers: { ...h, ...extra }, body: body ? JSON.stringify(body) : undefined });
