@@ -146,6 +146,8 @@ function trackedSymbolsCSV(){const L=[...new Map(activeHoldings().filter(h=>prov
 /* ---------- 종목 검색 (앱 내장 목록) ---------- */
 const SYMS=[['005930','KRX','삼성전자','KRW'],['000660','KRX','SK하이닉스','KRW'],['035420','KRX','NAVER','KRW'],['035720','KRX','카카오','KRW'],['005380','KRX','현대차','KRW'],['373220','KRX','LG에너지솔루션','KRW'],
   ['069500','KRX','KODEX 200','KRW'],['360750','KRX','TIGER 미국S&P500','KRW'],['133690','KRX','TIGER 미국나스닥100','KRW'],['449170','KRX','TIGER KOFR금리액티브(합성)','KRW'],['379800','KRX','KODEX 미국S&P500','KRW'],['458730','KRX','TIGER 미국배당다우존스','KRW'],
+  ['360200','KRX','ACE 미국S&P500','KRW'],['402970','KRX','ACE 미국배당다우존스','KRW'],
+  ['JOBY','NYSE','Joby Aviation','USD'],['SGOV','NYSE','iShares 0-3 Month Treasury Bond ETF','USD'],['PFE','NYSE','Pfizer','USD'],['JEPQ','NASDAQ','JPMorgan Nasdaq Equity Premium Income ETF','USD'],
   ['AAPL','NASDAQ','Apple','USD'],['MSFT','NASDAQ','Microsoft','USD'],['NVDA','NASDAQ','NVIDIA','USD'],['GOOGL','NASDAQ','Alphabet A','USD'],['AMZN','NASDAQ','Amazon','USD'],['META','NASDAQ','Meta Platforms','USD'],['TSLA','NASDAQ','Tesla','USD'],['QQQ','NASDAQ','Invesco QQQ','USD'],
   ['SPY','NYSE','SPDR S&P 500 ETF','USD'],['VOO','NYSE','Vanguard S&P 500 ETF','USD'],['SCHD','NYSE','Schwab US Dividend Equity ETF','USD'],['KO','NYSE','Coca-Cola','USD'],['JPM','NYSE','JPMorgan Chase','USD']].map(([c,m,n,cur])=>({code:c,market:m,name:n,cur,sym:c}));
 /* 티커 정규화: 005930 · 005930.KS → {sym:'005930', market:'KRX'}, aapl → AAPL. 앱 내부 표준 코드와 공급자 전용 코드는 따로 둔다 */
