@@ -1,0 +1,55 @@
+name: update-closes
+
+on:
+  schedule:
+    - cron: '30 23 * * 1-5'   # US
+    - cron: '0 8 * * 1-5'     # KR
+  workflow_dispatch:
+    inputs:
+      markets:
+        description: '갱신할 시장 (US, KR, US,KR)'
+        required: true
+        default: 'US,KR'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-closes
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: summer-summary-web
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 시장 고르기
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "markets=${{ github.event.inputs.markets }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 23 * * 1-5" ]; then
+            echo "markets=US" >> "$GITHUB_OUTPUT"
+          else
+            echo "markets=KR" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 종가 갱신
+        env:
+          MARKET_DATA_PROVIDER: ${{ secrets.MARKET_DATA_PROVIDER }}
+          MARKET_DATA_API_KEY: ${{ secrets.MARKET_DATA_API_KEY }}
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "종가 갱신용 Secrets가 아직 없어 이번 실행은 건너뛰어요."; exit 0
+          fi
+          node scripts/update-closes.mjs --markets "${{ steps.pick.outputs.markets }}"
